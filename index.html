@@ -82,11 +82,21 @@ h2 .serif{color:var(--brown)}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-media{max-width:520px;width:100%;margin:0 auto}.hero-media .tag{right:0}}
 
 /* marquee */
-.marquee{overflow:hidden;padding:0 0 10px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.marquee-track{display:flex;gap:16px;width:max-content;animation:marq 60s linear infinite}
-.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee{position:relative}
+.marquee-track{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;padding:4px 0 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab}
+.marquee-track::-webkit-scrollbar{display:none}
+.marquee-track.dragging{cursor:grabbing}
+.marquee-track.dragging img{pointer-events:none}
 .marquee figure{width:220px;aspect-ratio:3/4;border-radius:20px;overflow:hidden;flex:none;background:#e6e0d8}
-@keyframes marq{to{transform:translateX(-50%)}}
+.marquee img{-webkit-user-drag:none;user-select:none}
+.marq-btn{position:absolute;top:calc(50% - 26px);z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(251,250,247,.92);backdrop-filter:blur(8px);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.12);transition:opacity .2s,transform .2s var(--ease)}
+.marq-btn:hover{transform:scale(1.06)}
+.marq-btn svg{width:18px;height:18px}
+.marq-btn.prev{left:max(12px,calc(var(--pad) - 23px))}.marq-btn.prev svg{transform:rotate(180deg)}
+.marq-btn.next{right:max(12px,calc(var(--pad) - 23px))}
+.marq-btn[disabled]{opacity:0;pointer-events:none}
+.marq-hint{display:none;text-align:center;font-size:12.5px;color:var(--muted);margin-top:2px}
+@media (hover:none){.marq-btn{display:none}.marq-hint{display:block}}
 
 /* pain */
 .pain{background:var(--dark);color:#efe9e1;border-radius:48px 48px 0 0}
@@ -255,7 +265,8 @@ footer strong{color:var(--ink);font-weight:600}
   .hero-media .float{width:40%;border-width:4px;border-radius:18px}
   .hero-media .tag{padding:10px 14px;font-size:12px;top:5%}
   .hero-media .tag strong{font-size:18px}
-  .marquee figure{width:150px;border-radius:16px}
+  .marquee figure{width:calc((100vw - 10px) / 2);max-width:none;border-radius:16px}
+  .marquee-track{gap:10px}
   .pain,.feat{border-radius:32px 32px 0 0}
   .feat{margin-top:-32px}
   .pain-list li{padding:16px 0;font-size:16px;grid-template-columns:40px 1fr}
@@ -291,6 +302,43 @@ footer strong{color:var(--ink);font-weight:600}
   footer .fl a,footer .fl span{padding:8px 0;display:block}
   #hoi-dap .lede a{display:inline-block;padding:10px 0}
   .card:hover .media img,.aud-item:hover img{transform:none}
+}
+/* ===== mobile hero: full-screen photo with text on top ===== */
+@media(max-width:760px){
+  .hero{padding:0;position:relative;overflow:hidden;background:#15110e}
+  .hero-grid{display:flex;flex-direction:column;justify-content:flex-end;min-height:100vh;min-height:100svh;padding-top:120px;padding-bottom:104px;gap:0}
+  .hero-grid>div:first-child{position:relative;z-index:1}
+  .hero-media{position:absolute;inset:0;aspect-ratio:auto;max-width:none;margin:0;z-index:0}
+  .hero-media .main{inset:0;border-radius:0;box-shadow:none}
+  .hero-media .main img{object-position:45% 22%!important}
+  .hero-media .main::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,9,7,.45) 0%,rgba(12,9,7,.05) 22%,rgba(12,9,7,.25) 42%,rgba(12,9,7,.82) 64%,rgba(12,9,7,.96) 100%)}
+  .hero-media .float{display:none}
+  .hero-media .tag{right:var(--pad);top:96px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.9)}
+  .hero .badge{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .hero h1{color:#fff;font-size:clamp(2.05rem,9.4vw,2.7rem);line-height:1.06;margin-top:16px;text-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .hero h1 .serif{color:#ecd3b8}
+  .hero .lede{color:rgba(255,255,255,.84);font-size:15px;margin-top:14px;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+  .hero-ctas{margin-top:22px;gap:10px}
+  .hero .btn-primary{background:#fff;color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  .hero .btn-primary .dot{background:var(--ink);color:#fff}
+  .hero .btn-ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .hero .btn-ghost .dot{background:rgba(255,255,255,.9);color:var(--ink)}
+  .hero .trust{flex-direction:row;flex-wrap:wrap;gap:6px 14px;margin-top:18px;font-size:12.5px;color:rgba(255,255,255,.78)}
+  .hero .trust svg{color:#ecd3b8;width:14px;height:14px}
+  .marquee{margin-top:28px}
+  /* pain photo: edge to edge, full width */
+  .pain{padding-top:0;overflow:hidden}
+  .pain-img{margin:0 calc(var(--pad) * -1);border-radius:0;aspect-ratio:4/5}
+  .pain-img img{object-position:50% 20%}
+  /* keep the first screen calm: headline, one short line, one button */
+  .hero .lede,.hero .trust,.hero .btn-ghost,.hero-media .tag{display:none}
+  .hero-grid{padding-bottom:112px}
+  .hero h1{font-size:clamp(2rem,8.9vw,2.6rem);text-wrap:balance}
+  .hero-media{inset:0 0 auto 0;height:70%}
+  .hero-media .main img{object-position:40% 30%!important}
+  .hero-media .main::after{background:linear-gradient(180deg,rgba(21,17,14,.35) 0%,rgba(21,17,14,0) 20%,rgba(21,17,14,0) 55%,rgba(21,17,14,.75) 82%,#15110e 100%)}
+  .hero-ctas{margin-top:26px}
+  .hero .btn-primary{width:auto!important;justify-content:flex-start!important}
 }
 @media(max-width:380px){
   .promise-grid{grid-template-columns:1fr}
@@ -366,8 +414,11 @@ footer strong{color:var(--ink);font-weight:600}
 </section>
 
 <!-- marquee of installs -->
-<div class="marquee" aria-label="Một số bộ chữ khách đã lắp">
-  <div class="marquee-track" id="marq"></div>
+<div class="marquee" role="region" aria-label="Một số bộ chữ khách đã lắp">
+  <button type="button" class="marq-btn prev" aria-label="Ảnh trước"><svg><use href="#arrow"/></svg></button>
+  <div class="marquee-track" id="marq" tabindex="0"></div>
+  <button type="button" class="marq-btn next" aria-label="Ảnh sau"><svg><use href="#arrow"/></svg></button>
+  <p class="marq-hint">Vuốt ngang để xem nhanh</p>
 </div>
 
 <!-- 2. PAIN -->
@@ -603,11 +654,48 @@ document.body.classList.remove('no-js');
 (function(){
   var ids=[4,5,6,8,9,14,16,19,22,24,25,31,32];
   var t=document.getElementById('marq'), html='';
-  for(var r=0;r<2;r++) ids.forEach(function(i){
+  // two identical sets so the strip loops forever
+  for(var r=0;r<2;r++) ids.forEach(function(i,k){
     var n=('0'+i).slice(-2);
-    html+='<figure'+(r?' aria-hidden="true"':'')+'><img loading="lazy" decoding="async" src="images/img'+n+'-m.jpg" alt="'+(r?'':'Bộ chữ 3D khách đã lắp')+'"></figure>';
+    html+='<figure'+(r?' aria-hidden="true"':'')+'><img '+(k<5&&!r?'':'loading="lazy" ')+'decoding="async" draggable="false" src="images/img'+n+'-m.jpg" alt="'+(r?'':'Bộ chữ 3D khách đã lắp')+'"></figure>';
   });
   t.innerHTML=html;
+  var wrap=t.parentElement, prev=wrap.querySelector('.prev'), next=wrap.querySelector('.next');
+  var SPEED=38;                 // px per second when running by itself
+  var RESUME=2500;              // ms after the visitor lets go before it runs again
+  var half=function(){return t.scrollWidth/2};
+  var pos=0, last=0, holdUntil=0, touching=false, hovering=false, dragging=false;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function wrapPos(){var h=half(); if(h<=0)return; if(t.scrollLeft>=h){t.scrollLeft-=h} else if(t.scrollLeft<=0){t.scrollLeft+=h}}
+  function hold(ms){holdUntil=performance.now()+(ms||RESUME)}
+  function tick(now){
+    var dt=last?Math.min(now-last,120):0; last=now;
+    var paused=reduce||touching||hovering||dragging||now<holdUntil;
+    if(paused){pos=t.scrollLeft}
+    else{pos+=SPEED*dt/1000; if(pos>=half())pos-=half(); t.scrollLeft=pos}
+    requestAnimationFrame(tick);
+  }
+  t.addEventListener('scroll',function(){if(t.scrollLeft>=half()||t.scrollLeft<=0)wrapPos()},{passive:true});
+  // touch: native swipe, pause while finger is down and a moment after
+  t.addEventListener('touchstart',function(){touching=true},{passive:true});
+  t.addEventListener('touchend',function(){touching=false;hold()},{passive:true});
+  t.addEventListener('touchcancel',function(){touching=false;hold()},{passive:true});
+  t.addEventListener('wheel',function(){hold()},{passive:true});
+  // mouse: pause on hover, drag to scroll
+  // only a real mouse pauses on hover; taps on phones fire fake mouse events that must not stop the strip
+  var canHover=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  t.addEventListener('pointerenter',function(e){if(canHover&&e.pointerType==='mouse')hovering=true});
+  t.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hovering=false});
+  var sx=0,sl=0,moved=false,down=false;
+  t.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=t.scrollLeft});
+  addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4){moved=true;dragging=true;t.classList.add('dragging')}t.scrollLeft=sl-dx;wrapPos()});
+  addEventListener('pointerup',function(){if(!down)return;down=false;dragging=false;t.classList.remove('dragging');hold()});
+  // arrows (desktop)
+  function step(){var f=t.querySelector('figure');return f?(f.offsetWidth+16)*2:300}
+  function go(d){hold(); if(d<0&&t.scrollLeft<step())t.scrollLeft+=half(); t.scrollBy({left:d*step(),behavior:'smooth'})}
+  prev.onclick=function(){go(-1)}; next.onclick=function(){go(1)};
+  t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(1);e.preventDefault()}if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}});
+  requestAnimationFrame(tick);
 })();
 // colour preview: click a swatch to see the whole set in that colour, click again for all colours
 (function(){
