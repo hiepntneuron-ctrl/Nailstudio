@@ -248,6 +248,8 @@ footer strong{color:var(--ink);font-weight:600}
 .mbar a{flex:1;text-align:center;border-radius:999px;padding:12px 10px;font-weight:500;font-size:14.5px}
 .mbar a:first-child{background:var(--ink);color:#fff}
 @media(max-width:760px){.mbar{display:flex}footer{padding-bottom:120px}}
+.mbar{transition:transform .35s var(--ease),opacity .25s}
+.mbar.off{transform:translateY(140%);opacity:0;pointer-events:none}
 @media(max-width:560px){.hero-ctas .btn{width:100%;justify-content:space-between}}
 
 /* ===== mobile tuning ===== */
@@ -332,7 +334,7 @@ footer strong{color:var(--ink);font-weight:600}
   .pain-img img{object-position:50% 20%}
   /* keep the first screen calm: headline, one short line, one button */
   .hero .lede,.hero .trust,.hero .btn-ghost,.hero-media .tag{display:none}
-  .hero-grid{padding-bottom:112px}
+  .hero-grid{padding-bottom:48px}
   .hero h1{font-size:clamp(2rem,8.9vw,2.6rem);text-wrap:balance}
   .hero-media{inset:0 0 auto 0;height:70%}
   .hero-media .main img{object-position:40% 30%!important}
@@ -642,7 +644,7 @@ footer strong{color:var(--ink);font-weight:600}
   </div>
 </footer>
 
-<nav class="mbar" aria-label="Liên hệ nhanh">
+<nav class="mbar off" id="mbar" aria-label="Liên hệ nhanh">
   <a href="https://m.me/beautystudio411" target="_blank" rel="noopener">Nhận mẫu miễn phí</a>
   <a href="https://m.me/beautystudio411" target="_blank" rel="noopener">Nhắn Messenger</a>
 </nav>
@@ -841,6 +843,13 @@ body.lead-lock{overflow:hidden}
 
 <script>
 document.body.classList.remove('no-js');
+// bottom bar: hidden while the hero buttons are on screen, shown once the visitor scrolls past them
+(function(){
+  var bar=document.getElementById('mbar'), ctas=document.querySelector('.hero .hero-ctas');
+  if(!bar)return;
+  if(!ctas||!('IntersectionObserver' in window)){bar.classList.remove('off');return}
+  new IntersectionObserver(function(es){bar.classList.toggle('off',es[0].isIntersecting||es[0].boundingClientRect.top>0)}).observe(ctas);
+})();
 // marquee from installs
 (function(){
   var ids=[4,5,6,8,9,14,16,19,22,24,25,31,32];
