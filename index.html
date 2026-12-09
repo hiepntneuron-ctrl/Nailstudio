@@ -338,7 +338,8 @@ footer strong{color:var(--ink);font-weight:600}
   .hero-media .main img{object-position:40% 30%!important}
   .hero-media .main::after{background:linear-gradient(180deg,rgba(21,17,14,.35) 0%,rgba(21,17,14,0) 20%,rgba(21,17,14,0) 55%,rgba(21,17,14,.75) 82%,#15110e 100%)}
   .hero-ctas{margin-top:26px}
-  .hero .btn-primary{width:auto!important;justify-content:flex-start!important}
+  .hero .btn-ghost.hero-alt{display:inline-flex}
+  .hero-ctas .btn{width:100%!important;justify-content:space-between!important}
 }
 @media(max-width:380px){
   .promise-grid{grid-template-columns:1fr}
@@ -397,6 +398,7 @@ footer strong{color:var(--ink);font-weight:600}
       <p class="lede rv">Nails Studio thiết kế miễn phí, in chữ 3D nguyên khối theo đúng tên tiệm và logo của bạn. Kèm khung dán 1:1 để bạn tự dán đẹp như thiết kế. Freeship toàn quốc.</p>
       <div class="hero-ctas rv">
         <a class="btn btn-primary" href="https://m.me/beautystudio411" target="_blank" rel="noopener">Nhận thiết kế miễn phí <span class="dot"><svg><use href="#arrow"/></svg></span></a>
+        <a class="btn btn-ghost hero-alt" href="https://m.me/beautystudio411?text=Ch%C3%A0o%20Nails%20Studio%2C%20m%C3%ACnh%20c%C3%B3%20s%E1%BA%B5n%20thi%E1%BA%BFt%20k%E1%BA%BF%2C%20g%E1%BB%ADi%20shop%20xem%20v%C3%A0%20b%C3%A1o%20gi%C3%A1%20gi%C3%BAp%20m%C3%ACnh%20nh%C3%A9.">Gửi thiết kế có sẵn <span class="dot"><svg><use href="#chat"/></svg></span></a>
       </div>
       <div class="trust rv">
         <span><svg><use href="#truck"/></svg>Giao 4–5 ngày</span>
@@ -674,6 +676,11 @@ footer strong{color:var(--ink);font-weight:600}
 #leadOther.show{display:block}
 .lead-err{color:#b3261e;font-size:13px;min-height:0;margin-top:-6px}
 .lead-go{width:100%;justify-content:space-between;margin-top:4px;border:0;cursor:pointer;font:inherit;font-weight:500;font-size:15.5px}
+.lead-or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12.5px;margin:-4px 0 -6px}
+.lead-or::before,.lead-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.lead-alt{width:100%;justify-content:space-between;background:#fff;border:1px solid var(--line);color:var(--ink);font-size:15.5px}
+.lead-alt .dot{background:var(--brown-soft);color:var(--brown)}
+.lead-alt:hover{border-color:var(--brown)}
 .lead-note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px}
 .lead-done{display:none;text-align:center;padding:8px 0}
 .lead.sent .lead-f,.lead.sent .lead-sub,.lead.sent #leadTitle{display:none}
@@ -744,6 +751,8 @@ body.lead-lock{overflow:hidden}
       </fieldset>
       <p class="lead-err" id="leadErr" role="alert"></p>
       <button type="submit" class="btn btn-primary lead-go">Nhận thiết kế miễn phí <span class="dot"><svg><use href="#arrow"/></svg></span></button>
+      <div class="lead-or"><span>hoặc</span></div>
+      <a class="btn lead-alt" href="https://m.me/beautystudio411?text=Ch%C3%A0o%20Nails%20Studio%2C%20m%C3%ACnh%20c%C3%B3%20s%E1%BA%B5n%20thi%E1%BA%BFt%20k%E1%BA%BF%2C%20g%E1%BB%ADi%20shop%20xem%20v%C3%A0%20b%C3%A1o%20gi%C3%A1%20gi%C3%BAp%20m%C3%ACnh%20nh%C3%A9.">Gửi thiết kế có sẵn <span class="dot"><svg><use href="#chat"/></svg></span></a>
       <p class="lead-note">Thông tin được gửi qua Messenger của Nails Studio</p>
     </form>
     <div class="lead-done">
