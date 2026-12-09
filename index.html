@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ec">
+<meta name="format-detection" content="telephone=no">
+<title>Nails Studio – Chữ decor 3D in liền khối</title>
+<meta name="description" content="Nails Studio thiết kế miễn phí, in chữ 3D nguyên khối theo tên tiệm và logo của bạn. Kèm khung dán 1:1, freeship toàn quốc, kiểm tra hàng rồi mới thanh toán.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+html,body{background:#f4f1ec;}
+:root{
+  --bg:#f4f1ec; --paper:#fbfaf7; --ink:#1a1714; --ink-2:#4a443d; --muted:#7d756b;
+  --line:rgba(26,23,20,.12); --brown:#5b3e2b; --brown-soft:#e9dfd3; --dark:#14110f;
+  --r-card:28px; --pad:clamp(20px,5vw,64px);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:rgba(91,62,43,.25)}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+.serif{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:400}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+section{padding:clamp(80px,11vw,150px) 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::before{content:"";width:28px;height:1.5px;background:currentColor}
+h2{font-weight:500;font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.08;letter-spacing:-.03em;margin-top:18px;max-width:18ch}
+h2 .serif{color:var(--brown)}
+.lede{color:var(--ink-2);font-size:clamp(15.5px,1.3vw,18px);max-width:34rem;margin-top:20px}
+:focus-visible{outline:2px solid var(--brown);outline-offset:3px;border-radius:6px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;border-radius:999px;font-weight:500;font-size:15px;padding:8px 8px 8px 26px;transition:transform .2s var(--ease),background .2s,box-shadow .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn .dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;transition:transform .25s var(--ease)}
+.btn:hover .dot{transform:rotate(-45deg)}
+.btn-primary{background:var(--ink);color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12),0 8px 24px rgba(26,23,20,.18)}
+.btn-primary .dot{background:#fff;color:var(--ink)}
+.btn-primary:hover{background:var(--brown)}
+.btn-ghost{background:rgba(255,255,255,.7);border:1px solid var(--line);padding:8px 8px 8px 22px;backdrop-filter:blur(10px)}
+.btn-ghost .dot{background:var(--brown-soft);color:var(--brown)}
+.btn-ghost:hover{background:#fff}
+.btn svg{width:16px;height:16px}
+
+/* nav */
+.nav{position:fixed;inset:16px 0 auto;z-index:50;pointer-events:none}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center}
+.nav-pill{pointer-events:auto;display:flex;align-items:center;gap:6px;background:rgba(251,250,247,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:6px;transition:box-shadow .3s}
+.nav.scrolled .nav-pill{box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.logo{display:flex;align-items:center;gap:10px;padding:0 14px 0 6px;font-weight:600;letter-spacing:-.02em}
+.logo-mark{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:"Playfair Display",serif;font-style:italic;font-size:18px}
+.nav-links{display:flex;gap:2px}
+.nav-links a{font-size:14px;padding:8px 14px;border-radius:999px;color:var(--ink-2);transition:background .2s}
+.nav-links a:hover{background:rgba(26,23,20,.06)}
+.nav-cta{font-size:14px;background:var(--ink);color:#fff;border-radius:999px;padding:9px 18px;font-weight:500}
+@media(max-width:900px){.nav-links{display:none}}
+
+/* hero */
+.hero{padding:clamp(110px,14vw,150px) 0 clamp(60px,7vw,90px);position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
+.badge{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 16px 5px 5px;font-size:13.5px;color:var(--ink-2)}
+.badge b{background:var(--brown);color:#fff;font-weight:600;font-size:12px;border-radius:999px;padding:4px 12px}
+.hero h1{font-weight:500;font-size:clamp(2.2rem,4.3vw,4.1rem);line-height:1.04;letter-spacing:-.04em;margin-top:26px}
+.hero h1 .serif{color:var(--brown);letter-spacing:-.02em}
+.hero .lede{margin-top:24px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:13.5px;color:var(--muted)}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+.trust svg{width:16px;height:16px;color:var(--brown)}
+.hero-media{position:relative;aspect-ratio:4/5}
+.hero-media .main{position:absolute;inset:0 0 0 10%;border-radius:36px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(26,23,20,.35)}
+.hero-media .main img{transform:scale(1.06);animation:settle 1.8s var(--ease) forwards}
+.hero-media .float{position:absolute;left:0;bottom:8%;width:42%;aspect-ratio:1;border-radius:24px;overflow:hidden;border:6px solid var(--bg);box-shadow:0 20px 40px -12px rgba(26,23,20,.35)}
+.hero-media .tag{position:absolute;right:-6px;top:7%;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 12px 30px rgba(0,0,0,.12);font-size:13px;line-height:1.35}
+.hero-media .tag strong{display:block;font-size:22px;letter-spacing:-.02em;font-weight:600}
+@keyframes settle{to{transform:scale(1)}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-media{max-width:520px;width:100%;margin:0 auto}.hero-media .tag{right:0}}
+
+/* marquee */
+.marquee{overflow:hidden;padding:0 0 10px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:16px;width:max-content;animation:marq 60s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee figure{width:220px;aspect-ratio:3/4;border-radius:20px;overflow:hidden;flex:none;background:#e6e0d8}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* pain */
+.pain{background:var(--dark);color:#efe9e1;border-radius:48px 48px 0 0}
+.pain .eyebrow{color:rgba(239,233,225,.55)}
+.pain h2 .serif{color:#d4b89e}
+.pain-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,90px);align-items:center;margin-top:10px}
+.pain-img{border-radius:var(--r-card);overflow:hidden;aspect-ratio:4/5}
+.pain-list{list-style:none;margin-top:36px;counter-reset:p}
+.pain-list li{counter-increment:p;display:grid;grid-template-columns:52px 1fr;gap:10px;padding:22px 0;border-top:1px solid rgba(239,233,225,.12);font-size:17px;color:rgba(239,233,225,.85)}
+.pain-list li::before{content:"0" counter(p);font-size:12px;letter-spacing:.15em;color:rgba(239,233,225,.4);padding-top:5px}
+.pivot{margin-top:34px;font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(1.4rem,2.4vw,2rem);line-height:1.3;color:#fff}
+@media(max-width:900px){.pain-grid{grid-template-columns:1fr}.pain-img{aspect-ratio:16/11}}
+
+/* features */
+.feat{background:var(--bg);border-radius:48px 48px 0 0;margin-top:-48px;position:relative}
+.head-row{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:56px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;display:flex;flex-direction:column}
+.card .media{aspect-ratio:16/10;overflow:hidden;background:#e6e0d8}
+.card .media img{transition:transform .7s var(--ease)}
+.card:hover .media img{transform:scale(1.05)}
+.card .body{padding:26px 28px 30px}
+.card .num{font-size:12px;letter-spacing:.16em;color:var(--muted);font-weight:600}
+.card h3{font-size:22px;font-weight:500;letter-spacing:-.02em;margin:8px 0 10px;line-height:1.25}
+.card p{color:var(--ink-2);font-size:15.5px;max-width:42ch}
+.card .media.media-frame{aspect-ratio:8/7}
+.c7{grid-column:span 7}.c5{grid-column:span 5}.c4{grid-column:span 4}
+.card.tall .media{aspect-ratio:auto;flex:1;min-height:260px}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.swatches button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--s);cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);transition:transform .2s var(--ease),box-shadow .2s}
+.swatches button:hover{transform:translateY(-2px)}
+.swatches button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+/* 3D colour letters */
+.color-stage{position:relative;container-type:inline-size;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(120% 90% at 30% 10%,#fbfaf7 0%,#ece8e2 55%,#ddd7cf 100%)}
+.color-stage::after{content:"";position:absolute;inset:auto 0 0 0;height:28%;background:linear-gradient(transparent,rgba(120,100,80,.08))}
+.word3d{display:flex;gap:1.2cqw;font-family:"Be Vietnam Pro",sans-serif;font-weight:600;font-size:19cqw;line-height:1;letter-spacing:-.02em;transform:translateY(-3%)}
+.word3d span{--f:var(--c);--d:color-mix(in srgb,var(--f) 74%,#000);color:var(--f);transition:color .45s var(--ease);
+  text-shadow:
+    .25cqw .25cqw 0 var(--d), .5cqw .5cqw 0 var(--d), .75cqw .75cqw 0 var(--d), 1cqw 1cqw 0 var(--d), 1.25cqw 1.25cqw 0 var(--d),
+    1.6cqw 2.2cqw 1.6cqw rgba(40,30,20,.28), 3cqw 4.5cqw 4cqw rgba(40,30,20,.18);
+  -webkit-text-stroke:.12cqw rgba(0,0,0,.08)}
+.color-stage.mono .word3d span{--f:var(--mono)}
+@supports not (color:color-mix(in srgb,red 50%,#000)){.word3d span{--d:rgba(0,0,0,.55)}}
+.stage-note{position:absolute;left:16px;bottom:14px;z-index:1;font-size:12.5px;font-weight:500;color:var(--ink-2);background:rgba(255,255,255,.75);backdrop-filter:blur(6px);border-radius:999px;padding:6px 12px}
+@media(max-width:960px){.c7,.c5,.c4{grid-column:span 12}.card.tall .media{aspect-ratio:16/10;flex:none;min-height:0}}
+
+/* audience */
+.aud{background:var(--paper)}
+.aud-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.aud-item{position:relative;border-radius:var(--r-card);overflow:hidden;aspect-ratio:4/5;background:#e6e0d8}
+.aud-item img{transition:transform .7s var(--ease)}
+.aud-item:hover img{transform:scale(1.05)}
+.aud-item figcaption{position:absolute;inset:auto 0 0 0;padding:70px 24px 22px;background:linear-gradient(transparent,rgba(15,12,10,.72));color:#fff;font-size:18px;font-weight:500;letter-spacing:-.01em;line-height:1.3}
+.aud-item figcaption small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;font-weight:500;margin-bottom:4px}
+@media(max-width:900px){.aud-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* steps */
+.steps-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px);margin-top:56px;align-items:start}
+.steps{list-style:none}
+.steps li{display:grid;grid-template-columns:64px 1fr;gap:8px;padding:26px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps .n{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:600;font-size:15px;background:#fff}
+.steps h3{font-size:19px;font-weight:500;letter-spacing:-.01em}
+.steps p{color:var(--ink-2);font-size:15.5px;margin-top:4px}
+.steps-media{position:sticky;top:110px;display:grid;gap:16px}
+.steps-media figure{border-radius:var(--r-card);overflow:hidden;background:#fff;border:1px solid var(--line)}
+.steps-media .draw img{object-fit:contain;padding:18px;aspect-ratio:2532/1887}
+.steps-media figcaption{font-size:13px;color:var(--muted);padding:0 20px 16px}
+@media(max-width:900px){.steps-grid{grid-template-columns:1fr}.steps-media{position:static}}
+
+/* pricing */
+.price{background:var(--paper)}
+.price-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;margin-top:56px}
+.p-card{border-radius:var(--r-card);border:1px solid var(--line);background:var(--bg);padding:32px 30px;display:flex;flex-direction:column}
+.p-card.hl{background:var(--dark);color:#efe9e1;border-color:transparent}
+.p-card .lbl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;opacity:.6}
+.p-card h3{font-size:22px;font-weight:500;letter-spacing:-.02em;margin:10px 0 22px}
+.p-row{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-top:1px solid rgba(128,118,108,.25)}
+.p-row span{font-size:14.5px;opacity:.75}
+.p-row strong{font-size:clamp(28px,3vw,36px);font-weight:300;letter-spacing:-.03em}
+.p-row strong small{font-size:14px;font-weight:400;opacity:.7;margin-right:4px}
+.p-card .quote{font-family:"Playfair Display",serif;font-style:italic;font-size:26px;margin-top:auto;padding-top:20px;color:var(--brown)}
+.p-card p{font-size:15px;color:var(--ink-2)}
+.p-card .p-push{margin-top:auto}
+.p-card .p-row strong{white-space:nowrap}
+.p-card:not(.hl) .p-row{flex-direction:column;align-items:flex-start;gap:2px}
+.p-card:not(.hl) .p-row strong{font-size:clamp(26px,2.6vw,32px)}
+.p-btn{margin-top:22px;align-self:flex-start}
+.note{margin-top:22px;font-size:14.5px;color:var(--muted);max-width:60rem}
+.note b{color:var(--ink);font-weight:500}
+@media(max-width:960px){.price-grid{grid-template-columns:1fr}}
+
+/* promise */
+.promise-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.pr{border-radius:var(--r-card);background:var(--paper);border:1px solid var(--line);padding:28px 26px}
+.pr .ic{width:48px;height:48px;border-radius:50%;background:var(--brown-soft);color:var(--brown);display:grid;place-items:center;margin-bottom:22px}
+.pr .ic svg{width:22px;height:22px}
+.pr h3{font-size:18px;font-weight:500;letter-spacing:-.01em;line-height:1.35}
+.pr p{font-size:14.5px;color:var(--ink-2);margin-top:8px}
+@media(max-width:960px){.promise-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.promise-grid{grid-template-columns:1fr}}
+
+/* testimonials / real installs */
+.real{background:var(--dark);color:#efe9e1;border-radius:48px}
+.real .eyebrow{color:rgba(239,233,225,.55)}
+.real h2 .serif{color:#d4b89e}
+.real .lede{color:rgba(239,233,225,.7)}
+.real-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px;margin-top:56px}
+.real-grid figure{border-radius:22px;overflow:hidden;position:relative;background:#2a2520}
+.real-grid figure.big{grid-row:span 2;grid-column:span 2}
+.real-grid figure.tall{grid-row:span 2}
+.real-grid figcaption{position:absolute;left:12px;bottom:12px;background:rgba(20,17,15,.6);backdrop-filter:blur(8px);font-size:12.5px;padding:6px 12px;border-radius:999px}
+@media(max-width:900px){.real-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}}
+.real-hint{margin-top:22px;font-size:14px;color:rgba(239,233,225,.55)}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,90px)}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-size:18px;font-weight:500;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary .pm{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .3s var(--ease),background .2s}
+details[open] summary .pm{transform:rotate(45deg);background:var(--ink);color:#fff;border-color:var(--ink)}
+details p{padding:0 50px 24px 0;color:var(--ink-2);font-size:16px}
+@media(max-width:900px){.faq-grid{grid-template-columns:1fr}}
+
+/* final cta */
+.final{padding:0 0 24px}
+.final-card{position:relative;border-radius:40px;overflow:hidden;min-height:560px;display:flex;align-items:flex-end;color:#fff}
+.final-card>img{position:absolute;inset:0}
+.final-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,10,.05) 20%,rgba(15,12,10,.78))}
+.final-in{position:relative;z-index:1;padding:clamp(28px,5vw,64px);max-width:760px}
+.final h2{color:#fff;max-width:16ch;text-shadow:0 16px 38px rgba(0,0,0,.3)}
+.final h2 .serif{color:#ecd8c4}
+.final .lede{color:rgba(255,255,255,.85)}
+.final .btn-ghost{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff}
+.final .btn-ghost .dot{background:#fff;color:var(--ink)}
+.final .btn-primary{background:#fff;color:var(--ink)}
+.final .btn-primary .dot{background:var(--ink);color:#fff}
+
+footer{padding:40px 0 110px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:28px}
+footer .fl{display:flex;flex-wrap:wrap;gap:8px 18px}
+footer strong{color:var(--ink);font-weight:600}
+
+/* sticky mobile bar */
+.mbar{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:60;display:none;gap:8px;background:rgba(251,250,247,.9);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.14)}
+.mbar a{flex:1;text-align:center;border-radius:999px;padding:12px 10px;font-weight:500;font-size:14.5px}
+.mbar a:first-child{background:var(--ink);color:#fff}
+@media(max-width:760px){.mbar{display:flex}footer{padding-bottom:120px}}
+@media(max-width:560px){.hero-ctas .btn{width:100%;justify-content:space-between}}
+
+/* ===== mobile tuning ===== */
+@media(max-width:760px){
+  section{padding:64px 0}
+  h2{font-size:clamp(1.75rem,7.4vw,2.3rem)}
+  .lede{font-size:15.5px}
+  .hero{padding:96px 0 40px}
+  .hero h1{font-size:clamp(2rem,9vw,2.6rem);margin-top:18px}
+  .badge{font-size:12.5px}
+  .hero-ctas{margin-top:26px}
+  .trust{flex-direction:column;gap:8px;margin-top:20px}
+  .hero-media{aspect-ratio:1/1;max-width:none}
+  .hero-media .main{inset:0 0 0 6%;border-radius:26px}
+  .hero-media .float{width:40%;border-width:4px;border-radius:18px}
+  .hero-media .tag{padding:10px 14px;font-size:12px;top:5%}
+  .hero-media .tag strong{font-size:18px}
+  .marquee figure{width:150px;border-radius:16px}
+  .pain,.feat{border-radius:32px 32px 0 0}
+  .feat{margin-top:-32px}
+  .pain-list li{padding:16px 0;font-size:16px;grid-template-columns:40px 1fr}
+  .bento,.aud-grid,.steps-grid,.price-grid,.promise-grid,.real-grid{margin-top:36px}
+  .bento{gap:12px}
+  .card .body{padding:20px 20px 22px}
+  .card h3{font-size:19px}
+  .card p{font-size:15px}
+  .card .media{aspect-ratio:16/9}
+  .card .media.media-frame{aspect-ratio:1/1}
+  .head-row .btn{display:none}
+  .aud-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .aud-item{aspect-ratio:3/4;border-radius:18px}
+  .aud-item figcaption{padding:40px 12px 12px;font-size:14px;line-height:1.3}
+  .aud-item figcaption small{font-size:10px}
+  .steps li{grid-template-columns:52px 1fr;padding:18px 0}
+  .steps-media figure+figure{display:none}
+  .p-card{padding:24px 22px}
+  .promise-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .pr{padding:20px 16px}
+  .pr .ic{width:40px;height:40px;margin-bottom:14px}
+  .pr h3{font-size:15.5px}
+  .pr p{font-size:13.5px}
+  .real{border-radius:32px}
+  .real-grid{grid-auto-rows:140px;gap:10px}
+  .real-grid figure.big{grid-column:span 2;grid-row:span 2}
+  .real-grid figure:nth-child(n+7){display:none}
+  summary{font-size:16px;padding:18px 0;min-height:56px}
+  details p{padding:0 0 18px;font-size:15px}
+  .final-card{min-height:520px;border-radius:28px}
+  footer .wrap{flex-direction:column;align-items:flex-start}
+  footer .fl{flex-direction:column;gap:2px}
+  footer .fl a,footer .fl span{padding:8px 0;display:block}
+  #hoi-dap .lede a{display:inline-block;padding:10px 0}
+  .card:hover .media img,.aud-item:hover img{transform:none}
+}
+@media(max-width:380px){
+  .promise-grid{grid-template-columns:1fr}
+  .btn{font-size:14px}
+}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+  .hero-media .main img{transform:none}
+}
+</style>
+</head>
+<body class="no-js">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.8L3 21l1.9-5A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></symbol>
+  <symbol id="truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4h14v12H1zM15 9h4l4 4v3h-8"/><circle cx="6" cy="18.5" r="2"/><circle cx="18" cy="18.5" r="2"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20M16 15h2"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <nav class="nav-pill" aria-label="Chính">
+      <a class="logo" href="#top"><span class="logo-mark">N</span>Nails Studio</a>
+      <div class="nav-links">
+        <a href="#vi-sao">Vì sao chọn</a>
+        <a href="#quy-trinh">Quy trình</a>
+        <a href="#bang-gia">Bảng giá</a>
+        <a href="#hoi-dap">Hỏi đáp</a>
+      </div>
+    </nav>
+    <a class="nav-pill nav-cta" href="https://zalo.me/0974337084" target="_blank" rel="noopener" style="padding:10px 18px;background:var(--ink);color:#fff;border-color:transparent">0974 337 084</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- 1. HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge rv"><b>Mới</b> Thiết kế miễn phí · Freeship toàn quốc</span>
+      <h1 class="rv">Chữ decor 3D in liền khối – <span class="serif">nâng tầm biển hiệu</span> tiệm của bạn</h1>
+      <p class="lede rv">Nails Studio thiết kế miễn phí, in chữ 3D nguyên khối theo đúng tên tiệm và logo của bạn. Kèm khung dán 1:1 để bạn tự dán đẹp như thiết kế. Freeship toàn quốc.</p>
+      <div class="hero-ctas rv">
+        <a class="btn btn-primary" href="https://zalo.me/0974337084" target="_blank" rel="noopener">Nhận thiết kế miễn phí <span class="dot"><svg><use href="#arrow"/></svg></span></a>
+        <a class="btn btn-ghost" href="https://zalo.me/0974337084" target="_blank" rel="noopener">Chat Zalo 0974 337 084 <span class="dot"><svg><use href="#chat"/></svg></span></a>
+      </div>
+      <div class="trust rv">
+        <span><svg><use href="#truck"/></svg>Giao 4–5 ngày</span>
+        <span><svg><use href="#wallet"/></svg>Kiểm tra hàng rồi mới thanh toán</span>
+        <span><svg><use href="#shield"/></svg>Bảo hành, đổi trả</span>
+      </div>
+    </div>
+    <div class="hero-media rv">
+      <figure class="main"><img src="images/web/img21.jpg" srcset="images/m/img21.jpg 800w, images/web/img21.jpg 1600w, images/4k/img21.jpg 3840w" sizes="(max-width:900px) 90vw, 46vw" style="object-position:30% 50%" alt="Bộ chữ 3D Angela's Nail Studio màu đen gắn trên tường xi măng" fetchpriority="high"></figure>
+      <figure class="float"><img src="images/web/img34.jpg" srcset="images/m/img34.jpg 800w, images/web/img34.jpg 1600w, images/4k/img34.jpg 3840w" sizes="(max-width:900px) 40vw, 20vw" alt="Cận cảnh chữ 3D ANIE NAIL dày, in liền khối"></figure>
+      <div class="tag"><strong>1:1</strong>Khung dán định vị<br>đi kèm mỗi bộ chữ</div>
+    </div>
+  </div>
+</section>
+
+<!-- marquee of installs -->
+<div class="marquee" aria-label="Một số bộ chữ khách đã lắp">
+  <div class="marquee-track" id="marq"></div>
+</div>
+
+<!-- 2. PAIN -->
+<section class="pain" style="margin-top:clamp(60px,8vw,110px)">
+  <div class="wrap pain-grid">
+    <figure class="pain-img rv"><img loading="lazy" src="images/web/img01.jpg" srcset="images/m/img01.jpg 800w, images/web/img01.jpg 1600w, images/4k/img01.jpg 3840w" sizes="(max-width:900px) 90vw, 40vw" alt="Bộ chữ đen đổ bóng trên bức tường be"></figure>
+    <div>
+      <span class="eyebrow rv">Nỗi lo của chủ tiệm</span>
+      <h2 class="rv">Tiệm đẹp nhưng bức tường <span class="serif">vẫn còn trống?</span></h2>
+      <ul class="pain-list">
+        <li class="rv">Biển chữ cũ bong tróc, cong vênh, nhìn mất sang.</li>
+        <li class="rv">Tự căn chữ lên tường thì lệch, dán xong lại phải gỡ ra làm tường tróc sơn.</li>
+        <li class="rv">Thuê thợ thi công thì tốn kém mà phải chờ lâu.</li>
+        <li class="rv">Muốn có logo riêng nhưng không biết thiết kế thế nào.</li>
+      </ul>
+      <p class="pivot rv">Nails Studio giải quyết hết những điều đó chỉ với một bộ chữ.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. FEATURES -->
+<section class="feat" id="vi-sao">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <span class="eyebrow rv">Giải pháp và điểm khác biệt</span>
+        <h2 class="rv">Vì sao nên chọn <span class="serif">Nails Studio?</span></h2>
+      </div>
+      <a class="btn btn-ghost rv" href="https://zalo.me/0974337084" target="_blank" rel="noopener">Gửi tên tiệm cho shop <span class="dot"><svg><use href="#arrow"/></svg></span></a>
+    </div>
+    <div class="bento">
+      <article class="card c7 rv">
+        <div class="media"><img loading="lazy" src="images/web/img34.jpg" srcset="images/m/img34.jpg 800w, images/web/img34.jpg 1600w, images/4k/img34.jpg 3840w" sizes="(max-width:960px) 90vw, 55vw" alt="Chữ 3D in nguyên khối, bề mặt mịn" style="object-position:50% 35%"></div>
+        <div class="body"><span class="num">01</span><h3>In liền khối, không mối ghép</h3><p>Chữ in nguyên khối nên không có góc chết hay vết hàn nối, bề mặt mịn và chắc chắn.</p></div>
+      </article>
+      <article class="card c5 rv">
+        <div class="media" style="background:#fff"><img loading="lazy" src="images/web/img39.jpg" srcset="images/m/img39.jpg 800w, images/web/img39.jpg 1600w, images/4k/img39.jpg 3840w" sizes="(max-width:960px) 90vw, 40vw" alt="Mẫu thiết kế đặt thử lên ảnh tường, có ghi kích thước" style="object-fit:contain;padding:10px"></div>
+        <div class="body"><span class="num">02</span><h3>Thiết kế miễn phí</h3><p>Bạn gửi tên tiệm và kích thước tường, shop lên mẫu và đặt thử lên ảnh tường để bạn xem trước khi in.</p></div>
+      </article>
+      <article class="card c5 rv">
+        <div class="media media-frame"><img loading="lazy" src="images/web/img40.jpg" srcset="images/m/img40.jpg 800w, images/web/img40.jpg 1600w, images/4k/img40.jpg 3840w" sizes="(max-width:960px) 90vw, 40vw" alt="Khách tự dán bộ chữ aura lên tường theo khung dán định vị 1:1" style="object-position:50% 30%"></div>
+        <div class="body"><span class="num">03</span><h3>Khung dán định vị 1:1</h3><p>Mỗi bộ chữ kèm khung dán đúng tỉ lệ thiết kế, giúp bạn tự dán thẳng hàng trong vài phút mà không cần thuê thợ.</p></div>
+      </article>
+      <article class="card c7 rv">
+        <div class="media color-stage" id="colorStage" role="img" aria-label="Bộ chữ 3D STUDIO, mỗi chữ một màu: xanh lục, đỏ, vàng, trắng, đen, nâu">
+          <div class="word3d" aria-hidden="true">
+            <span style="--c:#2f7d4f">S</span><span style="--c:#c8352e">T</span><span style="--c:#e3b23c">U</span><span style="--c:#f7f5f0">D</span><span style="--c:#262321">I</span><span style="--c:#6b4230">O</span>
+          </div>
+          <span class="stage-note" id="stageNote">6 màu · chân cùng màu</span>
+        </div>
+        <div class="body"><span class="num">04</span><h3>Đủ độ dày và màu</h3><p>Loại dày 1cm thanh gọn, loại dày 3cm nổi khối, chân chữ cùng màu với mặt chữ tạo chiều sâu. Màu có xanh lục, đỏ, vàng, trắng, đen, nâu.</p>
+          <div class="swatches" role="group" aria-label="Chọn màu để xem thử">
+            <button type="button" style="--s:#2f7d4f" data-name="Xanh lục" aria-label="Xanh lục"></button><button type="button" style="--s:#c8352e" data-name="Đỏ" aria-label="Đỏ"></button><button type="button" style="--s:#e3b23c" data-name="Vàng" aria-label="Vàng"></button><button type="button" style="--s:#f7f5f0" data-name="Trắng" aria-label="Trắng"></button><button type="button" style="--s:#262321" data-name="Đen" aria-label="Đen"></button><button type="button" style="--s:#6b4230" data-name="Nâu" aria-label="Nâu"></button>
+          </div>
+        </div>
+      </article>
+      <article class="card c4 rv">
+        <div class="media"><img loading="lazy" src="images/web/img18.jpg" srcset="images/m/img18.jpg 800w, images/web/img18.jpg 1600w, images/4k/img18.jpg 3840w" sizes="(max-width:960px) 90vw, 30vw" alt="Bộ chữ ngoài trời IVIVI SkinLab trên mặt tiền" style="object-position:50% 12%"></div>
+        <div class="body"><span class="num">05</span><h3>Dùng được ngoài trời</h3><p>Bộ chữ ngoài trời có thêm mặt alu tráng gương cho bền màu, gắn bằng keo silicon kết hợp vít nên mưa gió không xô.</p></div>
+      </article>
+      <article class="card c4 rv">
+        <div class="media"><img loading="lazy" src="images/web/img33.jpg" srcset="images/m/img33.jpg 800w, images/web/img33.jpg 1600w, images/4k/img33.jpg 3840w" sizes="(max-width:960px) 90vw, 30vw" alt="Biển PINGKY Makeup &amp; Academy trên mặt tiền" style="object-position:50% 0%"></div>
+        <div class="body"><span class="num">06</span><h3>Freeship toàn quốc</h3><p>Từ lúc in đến khi bạn nhận hàng chỉ khoảng 4–5 ngày.</p></div>
+      </article>
+      <article class="card c4 rv">
+        <div class="media"><img loading="lazy" src="images/web/img10.jpg" srcset="images/m/img10.jpg 800w, images/web/img10.jpg 1600w, images/4k/img10.jpg 3840w" sizes="(max-width:960px) 90vw, 30vw" alt="Logo Oneself Makeup trắng trên tường phòng makeup" style="object-position:50% 2%"></div>
+        <div class="body"><span class="num">+</span><h3>Có cả logo riêng</h3><p>Gửi logo hoặc ảnh mẫu bạn thích, shop dựng lại thành khối 3D đúng tỉ lệ.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. AUDIENCE -->
+<section class="aud">
+  <div class="wrap">
+    <span class="eyebrow rv">Sản phẩm phù hợp với ai</span>
+    <h2 class="rv">Một bộ chữ, hợp với <span class="serif">mọi không gian</span></h2>
+    <div class="aud-grid">
+      <figure class="aud-item rv"><img loading="lazy" src="images/web/img23.jpg" srcset="images/m/img23.jpg 800w, images/web/img23.jpg 1600w, images/4k/img23.jpg 3840w" sizes="(max-width:560px) 90vw, (max-width:900px) 45vw, 30vw" alt="Bộ chữ Hiền Phun Xăm"><figcaption><small>01</small>Tiệm nail, mi, phun xăm thẩm mỹ</figcaption></figure>
+      <figure class="aud-item rv"><img loading="lazy" src="images/web/img13.jpg" srcset="images/m/img13.jpg 800w, images/web/img13.jpg 1600w, images/4k/img13.jpg 3840w" sizes="(max-width:560px) 90vw, (max-width:900px) 45vw, 30vw" alt="Bộ chữ Thu Beauty Spa"><figcaption><small>02</small>Spa, thẩm mỹ viện</figcaption></figure>
+      <figure class="aud-item rv"><img loading="lazy" src="images/web/img29.jpg" srcset="images/m/img29.jpg 800w, images/web/img29.jpg 1600w, images/4k/img29.jpg 3840w" sizes="(max-width:560px) 90vw, (max-width:900px) 45vw, 30vw" alt="Bộ chữ Hiền Cún Hair Salon" style="object-position:40% 50%"><figcaption><small>03</small>Salon tóc, barbershop</figcaption></figure>
+      <figure class="aud-item rv"><img loading="lazy" src="images/web/img07.jpg" srcset="images/m/img07.jpg 800w, images/web/img07.jpg 1600w, images/4k/img07.jpg 3840w" sizes="(max-width:560px) 90vw, (max-width:900px) 45vw, 30vw" alt="Bộ chữ tiệm áo cưới Huyền Alura"><figcaption><small>04</small>Studio makeup, áo cưới, chụp ảnh</figcaption></figure>
+      <figure class="aud-item rv"><img loading="lazy" src="images/web/img28.jpg" srcset="images/m/img28.jpg 800w, images/web/img28.jpg 1600w, images/4k/img28.jpg 3840w" sizes="(max-width:560px) 90vw, (max-width:900px) 45vw, 30vw" alt="Bộ chữ LOFI tiệm hoa"><figcaption><small>05</small>Tiệm hoa, shop thời trang, quán cafe</figcaption></figure>
+      <figure class="aud-item rv"><img loading="lazy" src="images/web/img02.jpg" srcset="images/m/img02.jpg 800w, images/web/img02.jpg 1600w, images/4k/img02.jpg 3840w" sizes="(max-width:560px) 90vw, (max-width:900px) 45vw, 30vw" alt="Bộ chữ ATHÉRA trong phòng khách"><figcaption><small>06</small>Khách sạn, văn phòng, phòng khách gia đình</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5. PROCESS -->
+<section id="quy-trinh">
+  <div class="wrap">
+    <span class="eyebrow rv">Quy trình đặt hàng</span>
+    <h2 class="rv">Có chữ đẹp trên tường <span class="serif">chỉ với 4 bước</span></h2>
+    <div class="steps-grid">
+      <ol class="steps">
+        <li class="rv"><span class="n">1</span><div><h3>Gửi yêu cầu</h3><p>Nhắn tin nội dung chữ hoặc logo và chiều ngang bức tường.</p></div></li>
+        <li class="rv"><span class="n">2</span><div><h3>Nhận mẫu và báo giá</h3><p>Shop gửi mẫu thiết kế, bản kích thước từng chữ và giá cho cả loại 1cm và 3cm.</p></div></li>
+        <li class="rv"><span class="n">3</span><div><h3>Chốt đơn</h3><p>Gửi số điện thoại, địa chỉ và cọc một khoản nhỏ.</p></div></li>
+        <li class="rv"><span class="n">4</span><div><h3>Nhận hàng</h3><p>Kiểm tra hàng rồi mới thanh toán phần còn lại, sau đó dán lên tường bằng khung dán và keo đi kèm.</p></div></li>
+      </ol>
+      <div class="steps-media rv">
+        <figure class="draw"><img loading="lazy" src="images/web/img36.jpg" srcset="images/m/img36.jpg 800w, images/web/img36.jpg 1600w, images/4k/img36.jpg 3840w" sizes="(max-width:900px) 90vw, 45vw" alt="Bản vẽ kích thước từng hàng chữ của bộ LUMINA"><figcaption>Ví dụ bản kích thước từng chữ shop gửi ở bước 2</figcaption></figure>
+        <figure class="draw"><img loading="lazy" src="images/web/img38.jpg" srcset="images/m/img38.jpg 800w, images/web/img38.jpg 1600w, images/4k/img38.jpg 3840w" sizes="(max-width:900px) 90vw, 45vw" alt="Bản vẽ kích thước bộ chữ ĐỨC THỊNH Barbershop" style="aspect-ratio:2532/968"><figcaption>Bản vẽ kỹ thuật bộ chữ barbershop</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PRICING -->
+<section class="price" id="bang-gia">
+  <div class="wrap">
+    <span class="eyebrow rv">Bảng giá tham khảo</span>
+    <h2 class="rv">Giá theo kích thước, <span class="serif">minh bạch từ đầu</span></h2>
+    <div class="price-grid">
+      <div class="p-card hl rv">
+        <span class="lbl">Phổ biến nhất</span>
+        <h3>Bộ chữ ngang 1m</h3>
+        <div class="p-row"><span>Dày 1cm · thanh gọn</span><strong><small>từ</small>300k</strong></div>
+        <div class="p-row"><span>Dày 3cm · nổi khối</span><strong><small>từ</small>400k</strong></div>
+        <a class="btn btn-primary" style="margin-top:26px;background:#fff;color:var(--ink);align-self:flex-start" href="https://zalo.me/0974337084" target="_blank" rel="noopener">Nhận báo giá <span class="dot" style="background:var(--ink);color:#fff"><svg><use href="#arrow"/></svg></span></a>
+      </div>
+      <div class="p-card rv">
+        <span class="lbl">Theo thiết kế</span>
+        <h3>Bộ chữ có logo hoặc kích thước lớn hơn</h3>
+        <p>Shop lên mẫu rồi báo giá theo số chữ, kích thước và độ dày.</p>
+        <div class="p-row p-push"><span>Tham khảo</span><strong><small>từ</small>500k – 1000k</strong></div>
+        <a class="btn btn-primary p-btn" href="https://zalo.me/0974337084" target="_blank" rel="noopener">Liên hệ báo giá <span class="dot"><svg><use href="#arrow"/></svg></span></a>
+      </div>
+      <div class="p-card rv">
+        <span class="lbl">Ngoài trời</span>
+        <h3>Chữ ngoài trời mặt alu</h3>
+        <p>Mặt alu tráng gương bền màu, gắn keo silicon kết hợp vít.</p>
+        <div class="p-row p-push"><span>Tham khảo</span><strong><small>từ</small>1000k – 4000k</strong></div>
+        <a class="btn btn-primary p-btn" href="https://zalo.me/0974337084" target="_blank" rel="noopener">Liên hệ báo giá <span class="dot"><svg><use href="#arrow"/></svg></span></a>
+      </div>
+    </div>
+    <p class="note rv"><b>Giá đã gồm freeship, khung dán và keo.</b> Giá chính xác tùy số chữ, kích thước và độ dày, shop báo sau khi lên mẫu.</p>
+  </div>
+</section>
+
+<!-- 7. PROMISE -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow rv">Cam kết</span>
+    <h2 class="rv">An tâm khi đặt chữ tại <span class="serif">Nails Studio</span></h2>
+    <div class="promise-grid">
+      <div class="pr rv"><div class="ic"><svg><use href="#pen"/></svg></div><h3>Thiết kế miễn phí</h3><p>Sửa đến khi bạn ưng.</p></div>
+      <div class="pr rv"><div class="ic"><svg><use href="#wallet"/></svg></div><h3>Kiểm tra hàng rồi mới thanh toán</h3><p>Chỉ cọc trước một khoản nhỏ.</p></div>
+      <div class="pr rv"><div class="ic"><svg><use href="#shield"/></svg></div><h3>Bảo hành, đổi trả</h3><p>Chữ lỗi, gãy hay vỡ khi vận chuyển, shop gửi bù cho bạn.</p></div>
+      <div class="pr rv"><div class="ic"><svg><use href="#box"/></svg></div><h3>Freeship toàn quốc</h3><p>Đóng gói cẩn thận.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. TESTIMONIALS (real installs) -->
+<div class="wrap">
+<section class="real" style="padding-left:clamp(20px,4vw,56px);padding-right:clamp(20px,4vw,56px)">
+  <span class="eyebrow rv">Cảm nhận khách hàng</span>
+  <h2 class="rv">Khách hàng nói gì về <span class="serif">Nails Studio</span></h2>
+  <p class="lede rv">Ảnh thực tế khách gửi lại sau khi tự dán bộ chữ tại tiệm.</p>
+  <!-- TODO: Thêm ảnh chụp tin nhắn của khách thật vào lưới này (xin phép khách trước khi đăng ảnh và tên). -->
+  <div class="real-grid">
+    <figure class="big rv"><img loading="lazy" src="images/web/img27.jpg" srcset="images/m/img27.jpg 800w, images/web/img27.jpg 1600w, images/4k/img27.jpg 3840w" sizes="(max-width:900px) 90vw, 45vw" alt="Chủ tiệm La Ha Nail House bên bộ chữ mới" style="object-position:50% 30%"><figcaption>La Ha Nail House</figcaption></figure>
+    <figure class="tall rv"><img loading="lazy" src="images/web/img35.jpg" srcset="images/m/img35.jpg 800w, images/web/img35.jpg 1600w, images/4k/img35.jpg 3840w" sizes="(max-width:900px) 45vw, 22vw" alt="Ginn Studio" style="object-position:50% 15%"><figcaption>Ginn Studio</figcaption></figure>
+    <figure class="tall rv"><img loading="lazy" src="images/web/img12.jpg" srcset="images/m/img12.jpg 800w, images/web/img12.jpg 1600w, images/4k/img12.jpg 3840w" sizes="(max-width:900px) 45vw, 22vw" alt="Chi Ho Makeup Academy"><figcaption>Chi Ho Makeup Academy</figcaption></figure>
+    <figure class="rv"><img loading="lazy" src="images/web/img03.jpg" srcset="images/m/img03.jpg 800w, images/web/img03.jpg 1600w, images/4k/img03.jpg 3840w" sizes="(max-width:900px) 45vw, 22vw" alt="Mai Thơ makeup artist" style="object-position:50% 30%"><figcaption>Mai Thơ Makeup</figcaption></figure>
+    <figure class="rv"><img loading="lazy" src="images/web/img11.jpg" srcset="images/m/img11.jpg 800w, images/web/img11.jpg 1600w, images/4k/img11.jpg 3840w" sizes="(max-width:900px) 45vw, 22vw" alt="OLA coffee" style="object-position:50% 20%"><figcaption>OLA Coffee</figcaption></figure>
+    <figure class="big rv"><img loading="lazy" src="images/web/img00.jpg" srcset="images/m/img00.jpg 800w, images/web/img00.jpg 1600w, images/4k/img00.jpg 3840w" sizes="(max-width:900px) 90vw, 45vw" alt="Chủ tiệm Thương Thảo Beauty Room bên bộ chữ mới" style="object-position:50% 0%"><figcaption>Thương Thảo Beauty Room</figcaption></figure>
+    <figure class="tall rv"><img loading="lazy" src="images/web/img15.jpg" srcset="images/m/img15.jpg 800w, images/web/img15.jpg 1600w, images/4k/img15.jpg 3840w" sizes="(max-width:900px) 45vw, 22vw" alt="Dung Dury"><figcaption>Dung Dury</figcaption></figure>
+    <figure class="tall rv"><img loading="lazy" src="images/web/img17.jpg" srcset="images/m/img17.jpg 800w, images/web/img17.jpg 1600w, images/4k/img17.jpg 3840w" sizes="(max-width:900px) 45vw, 22vw" alt="Mecxi Nails"><figcaption>Mecxi Nails</figcaption></figure>
+  </div>
+  <p class="real-hint rv">Bạn đã lắp chữ của Nails Studio? Gửi ảnh cho shop để được giới thiệu tại đây.</p>
+</section>
+</div>
+
+<!-- 9. FAQ -->
+<section id="hoi-dap">
+  <div class="wrap faq-grid">
+    <div>
+      <span class="eyebrow rv">Câu hỏi thường gặp</span>
+      <h2 class="rv">Bạn hỏi, <span class="serif">shop trả lời</span></h2>
+      <p class="lede rv">Chưa thấy câu hỏi của bạn? Nhắn Zalo <a href="https://zalo.me/0974337084" target="_blank" rel="noopener" style="text-decoration:underline">0974 337 084</a>, shop tư vấn ngay.</p>
+    </div>
+    <div class="rv">
+      <details open><summary>Chữ làm bằng chất liệu gì?<span class="pm"><svg width="16" height="16"><use href="#plus"/></svg></span></summary><p>Nhựa in 3D liền khối, nhẹ, chắc, không mối ghép.</p></details>
+      <details><summary>Tôi không biết thiết kế thì sao?<span class="pm"><svg width="16" height="16"><use href="#plus"/></svg></span></summary><p>Chỉ cần gửi tên tiệm, logo hoặc ảnh mẫu bạn thích. Shop thiết kế miễn phí và gửi bạn xem trước.</p></details>
+      <details><summary>Nên chọn kích thước bao nhiêu?<span class="pm"><svg width="16" height="16"><use href="#plus"/></svg></span></summary><p>Chữ dán trong nhà thường làm ngang khoảng 1m2. Bạn gửi chiều ngang bức tường, shop sẽ tư vấn kích thước cân đối.</p></details>
+      <details><summary>Dán có khó không?<span class="pm"><svg width="16" height="16"><use href="#plus"/></svg></span></summary><p>Không khó. Bộ chữ kèm khung dán định vị đúng tỉ lệ và keo, bạn tự dán được trong vài phút.</p></details>
+      <details><summary>Bao lâu thì nhận được hàng?<span class="pm"><svg width="16" height="16"><use href="#plus"/></svg></span></summary><p>Khoảng 4–5 ngày cả in và vận chuyển, freeship toàn quốc.</p></details>
+      <details><summary>Có làm chữ có đèn không?<span class="pm"><svg width="16" height="16"><use href="#plus"/></svg></span></summary><p>Hiện shop làm chữ không đèn. Bạn có thể dùng đèn rọi hoặc đèn hắt tường để chữ nổi khối và đổ bóng đẹp.</p></details>
+      <details><summary>Chữ bị gãy khi nhận thì sao?<span class="pm"><svg width="16" height="16"><use href="#plus"/></svg></span></summary><p>Shop bảo hành, đổi trả và gửi bù chi tiết bị lỗi cho bạn.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 10. FINAL CTA -->
+<section class="final">
+  <div class="wrap">
+    <div class="final-card rv">
+      <img loading="lazy" src="images/web/img26.jpg" srcset="images/m/img26.jpg 800w, images/web/img26.jpg 1600w, images/4k/img26.jpg 3840w" sizes="95vw" alt="Quầy lễ tân La Ha Nail House với bộ chữ 3D trên tường cong" style="object-position:50% 35%">
+      <div class="final-in">
+        <h2>Bức tường đẹp bắt đầu <span class="serif">từ một tin nhắn</span></h2>
+        <p class="lede">Gửi tên tiệm và kích thước tường, nhận mẫu thiết kế miễn phí ngay hôm nay.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="https://zalo.me/0974337084" target="_blank" rel="noopener">Nhắn tin cho Nails Studio <span class="dot"><svg><use href="#arrow"/></svg></span></a>
+          <a class="btn btn-ghost" href="https://zalo.me/0974337084" target="_blank" rel="noopener">Chat Zalo 0974 337 084 <span class="dot"><svg><use href="#chat"/></svg></span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Nails Studio</strong> – Chữ decor 3D in liền khối</div>
+    <div class="fl">
+      <a href="https://zalo.me/0974337084" target="_blank" rel="noopener">Zalo 0974 337 084</a>
+      <span>Freeship toàn quốc</span>
+      <span>Đơn vị sản xuất tại Bắc Ninh</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Liên hệ nhanh">
+  <a href="https://zalo.me/0974337084" target="_blank" rel="noopener">Nhận mẫu miễn phí</a>
+  <a href="https://zalo.me/0974337084" target="_blank" rel="noopener">Chat Zalo</a>
+</nav>
+
+<script>
+document.body.classList.remove('no-js');
+// marquee from installs
+(function(){
+  var ids=[4,5,6,8,9,14,16,19,22,24,25,31,32];
+  var t=document.getElementById('marq'), html='';
+  for(var r=0;r<2;r++) ids.forEach(function(i){
+    var n=('0'+i).slice(-2);
+    html+='<figure'+(r?' aria-hidden="true"':'')+'><img loading="lazy" decoding="async" src="images/m/img'+n+'.jpg" alt="'+(r?'':'Bộ chữ 3D khách đã lắp')+'"></figure>';
+  });
+  t.innerHTML=html;
+})();
+// colour preview: click a swatch to see the whole set in that colour, click again for all colours
+(function(){
+  var stage=document.getElementById('colorStage'), note=document.getElementById('stageNote');
+  if(!stage) return;
+  var btns=document.querySelectorAll('.swatches button');
+  btns.forEach(function(b){
+    b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){
+      var on=b.getAttribute('aria-pressed')==='true';
+      btns.forEach(function(x){x.setAttribute('aria-pressed','false')});
+      if(on){stage.classList.remove('mono');note.textContent='6 màu · chân cùng màu';return}
+      b.setAttribute('aria-pressed','true');
+      stage.style.setProperty('--mono',b.style.getPropertyValue('--s'));
+      stage.classList.add('mono');
+      note.textContent='Màu '+b.dataset.name.toLowerCase()+' · chân cùng màu';
+    });
+  });
+})();
+// nav shadow
+var nav=document.getElementById('nav');
+addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>60)},{passive:true});
+// reveals
+var els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el,i){
+    var sib=el.parentElement?[].indexOf.call(el.parentElement.children,el):0;
+    el.style.transitionDelay=Math.min(sib,5)*0.08+'s';
+    io.observe(el);
+  });
+} else els.forEach(function(el){el.classList.add('in')});
+</script>
+</body>
+</html>
