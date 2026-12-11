@@ -59,6 +59,15 @@ h2 .serif{color:var(--brown)}
 .nav-links a:hover{background:rgba(26,23,20,.06)}
 .nav-cta{font-size:14px;background:var(--ink);color:#fff;border-radius:999px;padding:9px 18px;font-weight:500}
 @media(max-width:900px){.nav-links{display:none}}
+.nav-right{display:flex;gap:8px;align-items:center}
+.nav-acc{font-size:14px;font-weight:500;color:var(--ink);padding:9px 16px 9px 12px;gap:7px}
+.nav-acc svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.nav-acc:hover{background:#fff}
+.nav .logo,.nav-right a{white-space:nowrap}
+.nav-phone{padding:10px 18px;background:var(--ink);color:#fff;border-color:transparent;gap:8px}
+.nav-phone svg{width:16px;height:16px}
+@media(max-width:760px){.nav-phone{width:42px;height:42px;padding:0;justify-content:center}.nav-phone span{display:none}}
+@media(max-width:420px){.nav-right{gap:6px}.nav-acc{padding:9px 10px}.nav-acc span{display:none}}
 
 /* hero */
 .hero{padding:clamp(110px,14vw,150px) 0 clamp(60px,7vw,90px);position:relative}
@@ -386,7 +395,10 @@ footer strong{color:var(--ink);font-weight:600}
         <a href="#hoi-dap">Hỏi đáp</a>
       </div>
     </nav>
-    <a class="nav-pill nav-cta" href="https://m.me/beautystudio411" target="_blank" rel="noopener" style="padding:10px 18px;background:var(--ink);color:#fff;border-color:transparent">0974 337 084</a>
+    <div class="nav-right">
+      <a class="nav-pill nav-acc" href="tai-khoan.html" data-acc><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span data-acc-label>Đăng nhập</span></a>
+      <a class="nav-pill nav-cta nav-phone" href="tel:0974337084" aria-label="Gọi 0974 337 084"><svg aria-hidden="true"><use href="#phone"/></svg><span>0974 337 084</span></a>
+    </div>
   </div>
 </header>
 
@@ -764,6 +776,9 @@ body.lead-lock{overflow:hidden}
     </div>
   </div>
 </dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="auth.js"></script>
 <script>
 (function(){
   var MSG='https://m.me/beautystudio411';
@@ -822,18 +837,24 @@ body.lead-lock{overflow:hidden}
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var shop=f.shop.value.trim();
-    if(!shop){err.textContent='Bạn nhập tên tiệm giúp shop nhé.';f.shop.focus();return}
-    var w=f.width.value==='other'?(other.value.trim()||'chưa rõ'):f.width.value;
+    if(!shop){err.textContent='Bạn nhập tên tiệm giúp shop nhé.';f.shop.focus();return}    var w=f.width.value==='other'?(other.value.trim()||'chưa rõ'):f.width.value;
     var text='Chào Nails Studio, mình muốn nhận thiết kế miễn phí:\n'+
       '- Làm biển: '+f.where.value+'\n'+
-      '- Tên tiệm: '+shop+'\n'+
-      (f.service.value.trim()?'- Dịch vụ: '+f.service.value.trim()+'\n':'')+
+      '- Tên tiệm: '+shop+'\n'+      (f.service.value.trim()?'- Dịch vụ: '+f.service.value.trim()+'\n':'')+
       '- Chiều ngang dự kiến: '+w+'\n'+
       '- '+document.getElementById('lpH').textContent.replace('~','khoảng')+' (ước tính)';
     var url=MSG+'?text='+encodeURIComponent(text);
     // backup: also put the message on the clipboard, in case Messenger ignores the prefilled text
     try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).catch(function(){})}
     else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}}catch(_){}
+    // save the lead in the database (does not block the redirect)
+    if(window.NS)NS.saveLead({
+      placement:f.where.value==='Ngoài trời'?'outdoor':'indoor',
+      shop_name:shop,
+      service:f.service.value.trim()||null,
+      width_m:widthM(),
+      note:f.width.value==='other'?('Chiều ngang khách ghi: '+w):null
+    });
     // go straight to Messenger with the message filled in
     d.close();
     location.href=url;
