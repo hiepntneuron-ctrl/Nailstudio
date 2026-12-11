@@ -88,7 +88,7 @@ dialog::backdrop{background:rgba(20,17,15,.45)}
 <header class="hidden" id="hdr">
   <div class="wrap">
     <div class="top">
-      <a class="logo" href="index.html"><span class="logo-mark">N</span>Nails Studio <span class="muted" style="font-weight:400">· Quản trị</span></a>
+      <a class="logo" href="/"><span class="logo-mark">N</span>Nails Studio <span class="muted" style="font-weight:400">· Quản trị</span></a>
       <div class="who"><span id="me"></span><button class="btn" id="btnOut" type="button">Đăng xuất</button></div>
     </div>
     <nav class="tabs" id="tabs">
@@ -136,13 +136,13 @@ dialog::backdrop{background:rgba(20,17,15,.45)}
   NS.ready.then(function(s){
     if(!s){
       main.innerHTML='<div class="center"><h1>Quản trị <em>Nails Studio</em></h1><p>Đăng nhập bằng tài khoản Google của chủ shop hoặc nhân viên.</p><button class="btn btn-dark" id="btnIn">Đăng nhập với Google</button></div>';
-      $('btnIn').onclick=function(){ sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/admin.html'}}) };
+      $('btnIn').onclick=function(){ sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/admin'}}) };
       return;
     }
     sb.from('profiles').select('*').eq('id', s.user.id).single().then(function(r){
       me = r.data;
       if(!me || (me.role!=='staff' && me.role!=='owner')){
-        main.innerHTML='<div class="center"><h1>Không có quyền</h1><p>Tài khoản '+esc(s.user.email)+' chưa được cấp quyền quản trị. Nhờ chủ shop cấp quyền nhân viên cho bạn.</p><a class="btn" href="index.html">Về trang chủ</a></div>';
+        main.innerHTML='<div class="center"><h1>Không có quyền</h1><p>Tài khoản '+esc(s.user.email)+' chưa được cấp quyền quản trị. Nhờ chủ shop cấp quyền nhân viên cho bạn.</p><a class="btn" href="/">Về trang chủ</a></div>';
         return;
       }
       isOwner = me.role==='owner';

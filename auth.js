@@ -34,13 +34,13 @@
       if (!sb) return;
       return sb.auth.signInWithOAuth({
         provider: provider || 'google',
-        options: { redirectTo: location.origin + '/tai-khoan.html' }
+        options: { redirectTo: location.origin + '/tai-khoan' }
       });
     },
 
     signOut: function () {
       if (!sb) return Promise.resolve();
-      return sb.auth.signOut().then(function () { location.href = 'index.html'; });
+      return sb.auth.signOut().then(function () { location.href = '/'; });
     },
 
     // Lưu lead. Dùng fetch keepalive để vẫn gửi xong khi trang chuyển sang Messenger.
