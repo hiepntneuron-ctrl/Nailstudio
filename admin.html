@@ -81,6 +81,15 @@ dialog::backdrop{background:rgba(20,17,15,.45)}
 .hidden{display:none!important}
 .chg{font-size:12px;color:var(--ink-2)}
 .chg b{font-weight:500}
+.team-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.tmc{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.tmc .ph{position:relative;aspect-ratio:4/5;background:#e6e0d8;display:grid;place-items:center;font-family:'Playfair Display',serif;font-style:italic;font-size:48px;color:var(--brown)}
+.tmc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tmc .b{padding:12px 14px;display:grid;gap:4px;flex:1}
+.tmc .acts{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 14px}
+.tmc.off .ph{opacity:.45}
+.ph-prev{width:120px;aspect-ratio:4/5;border-radius:12px;background:#e6e0d8;overflow:hidden}
+.ph-prev img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
 <body>
@@ -97,6 +106,7 @@ dialog::backdrop{background:rgba(20,17,15,.45)}
       <button data-tab="orders">Đơn hàng</button>
       <button data-tab="customers">Khách hàng</button>
       <button data-tab="referral">Referral</button>
+      <button data-tab="team">Đội ngũ</button>
       <button data-tab="policy" data-owner>Cài đặt chính sách</button>
       <button data-tab="audit" data-owner>Nhật ký</button>
     </nav>
@@ -161,11 +171,12 @@ dialog::backdrop{background:rgba(20,17,15,.45)}
       peopleList = r.data||[]; people = {}; peopleList.forEach(function(p){people[p.id]=p});
     });
   }
-  var VIEWS = {overview:overview, leads:leads, orders:orders, customers:customers, referral:referral, policy:policy, audit:audit};
+  var VIEWS = {overview:overview, leads:leads, orders:orders, customers:customers, referral:referral, team:team, policy:policy, audit:audit};
   function show(tab){
     if(!VIEWS[tab] || ((tab==='policy'||tab==='audit') && !isOwner)) tab='overview';
     document.querySelectorAll('#tabs [data-tab]').forEach(function(b){b.classList.toggle('on', b.dataset.tab===tab)});
     if(dlg.open) dlg.close();
+    main.onclick=null;
     main.innerHTML='<p class="empty">Đang tải…</p>';
     VIEWS[tab]();
   }
@@ -449,6 +460,91 @@ dialog::backdrop{background:rgba(20,17,15,.45)}
   }
 
   // =====================================================================
+  // ĐỘI NGŨ (hiện trên trang chủ tiếng Việt và tiếng Anh)
+  // =====================================================================
+  var teamCache = [];
+  function teamUrl(path){ return path ? sb.storage.from('team').getPublicUrl(path).data.publicUrl : '' }
+  function initial(n){ return esc((n||'?').trim().split(/\s+/).pop().charAt(0).toUpperCase()) }
+  function team(){
+    sb.from('team_members').select('*').order('sort_order').order('id').then(function(r){
+      if(r.error && /team_members/.test(r.error.message||'')){
+        main.innerHTML='<h1>Đội ngũ</h1><div class="card"><p>Chưa có bảng Đội ngũ trong hệ thống. Chạy file <b>supabase/002_team.sql</b> trong Supabase → SQL Editor rồi tải lại trang này.</p></div>'; return;
+      }
+      if(fail(r)) return;
+      teamCache = r.data||[];
+      main.innerHTML = '<h1>Đội ngũ</h1><div class="bar"><span class="hint grow">Những người đang “Hiện” sẽ có trên trang chủ (mục Đội ngũ), xếp theo số thứ tự nhỏ trước. Không có ai đang hiện thì mục này tự ẩn.</span>'+
+        '<button class="btn btn-dark" id="tmAdd">+ Thêm người</button></div>'+
+        (teamCache.length ? '<div class="team-list">'+teamCache.map(function(m){
+          return '<div class="tmc'+(m.visible?'':' off')+'"><div class="ph">'+(m.photo_path?'<img src="'+esc(teamUrl(m.photo_path))+'" alt="">':initial(m.name))+'</div>'+
+            '<div class="b"><b>'+esc(m.name)+'</b><span class="small muted">'+esc(m.role_vi||'')+(m.role_en?' · '+esc(m.role_en):'')+'</span>'+
+            '<span>'+(m.visible?'<span class="pill ok">Đang hiện</span>':'<span class="pill off">Đang ẩn</span>')+' <span class="small muted">Thứ tự '+m.sort_order+'</span></span></div>'+
+            '<div class="acts"><button class="btn btn-dark" data-edit="'+m.id+'">Sửa</button><button class="btn" data-vis="'+m.id+'">'+(m.visible?'Ẩn':'Hiện')+'</button><button class="btn btn-bad" data-del="'+m.id+'">Xoá</button></div></div>';
+        }).join('')+'</div>' : '<p class="empty">Chưa có ai. Bấm “Thêm người” để bắt đầu.</p>');
+      $('tmAdd').onclick=function(){ editMember(null) };
+      main.onclick=function(e){
+        var b=e.target.closest('[data-edit],[data-vis],[data-del]'); if(!b) return;
+        var m=teamCache.filter(function(x){return x.id==(b.dataset.edit||b.dataset.vis||b.dataset.del)})[0]; if(!m) return;
+        if(b.dataset.edit) return editMember(m);
+        if(b.dataset.vis) return sb.from('team_members').update({visible:!m.visible}).eq('id',m.id).then(function(r){ if(!fail(r)){ toast(m.visible?'Đã ẩn '+m.name:'Đã hiện '+m.name); team() } });
+        if(!confirm('Xoá '+m.name+' khỏi Đội ngũ? Không khôi phục được. Nếu chỉ muốn tạm bỏ khỏi trang chủ, bấm "Ẩn".')) return;
+        sb.from('team_members').delete().eq('id',m.id).then(function(r){
+          if(fail(r)) return;
+          if(m.photo_path) sb.storage.from('team').remove([m.photo_path]);
+          toast('Đã xoá '+m.name); team();
+        });
+      };
+    });
+  }
+  // Thu nhỏ ảnh trước khi tải lên (cạnh dài tối đa 1000px) để trang chủ tải nhanh
+  function shrink(file){
+    return new Promise(function(ok){
+      if(!/^image\/(jpeg|png|webp)$/.test(file.type)) return ok(file);
+      var img=new Image(), url=URL.createObjectURL(file);
+      img.onload=function(){
+        var k=Math.min(1, 1000/Math.max(img.width,img.height)), c=document.createElement('canvas');
+        c.width=Math.round(img.width*k); c.height=Math.round(img.height*k);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url);
+        c.toBlob(function(b){ ok(b||file) }, 'image/jpeg', .86);
+      };
+      img.onerror=function(){ URL.revokeObjectURL(url); ok(file) };
+      img.src=url;
+    });
+  }
+  function editMember(m){
+    var isNew=!m; m = m || {name:'',role_vi:'',role_en:'',bio_vi:'',bio_en:'',sort_order:(teamCache.length?Math.max.apply(null,teamCache.map(function(x){return x.sort_order}))+1:1),visible:true};
+    openDlg(isNew?'Thêm người vào Đội ngũ':'Sửa: '+m.name,
+      '<div class="bar" style="margin:0;align-items:flex-end"><div class="ph-prev" id="tPrev">'+(m.photo_path?'<img src="'+esc(teamUrl(m.photo_path))+'" alt="">':'')+'</div>'+
+        '<label class="hint" style="display:grid;gap:6px">Ảnh chân dung (dọc 4:5 đẹp nhất)<input type="file" id="tFile" accept="image/*"></label></div>'+
+      '<div class="form">'+
+        '<label class="full">Họ tên<input id="tName" maxlength="80" value="'+esc(m.name)+'"></label>'+
+        '<label>Vai trò (tiếng Việt)<input id="tRoleVi" maxlength="80" placeholder="Ví dụ: Thiết kế" value="'+esc(m.role_vi)+'"></label>'+
+        '<label>Vai trò (tiếng Anh)<input id="tRoleEn" maxlength="80" placeholder="Ví dụ: Designer" value="'+esc(m.role_en)+'"></label>'+
+        '<label class="full">Giới thiệu ngắn (tiếng Việt)<textarea id="tBioVi" rows="3" maxlength="400">'+esc(m.bio_vi)+'</textarea></label>'+
+        '<label class="full">Giới thiệu ngắn (tiếng Anh)<textarea id="tBioEn" rows="3" maxlength="400" placeholder="Để trống thì trang tiếng Anh dùng bản tiếng Việt">'+esc(m.bio_en)+'</textarea></label>'+
+        '<label>Thứ tự (nhỏ đứng trước)<input id="tOrder" type="number" value="'+m.sort_order+'"></label>'+
+        '<label>Hiện trên trang chủ<select id="tVis"><option value="1"'+(m.visible?' selected':'')+'>Hiện</option><option value="0"'+(m.visible?'':' selected')+'>Ẩn</option></select></label>'+
+      '</div><div class="bar" style="margin:0"><button class="btn btn-dark" id="tSave">'+(isNew?'Thêm':'Lưu')+'</button></div>');
+    $('tFile').onchange=function(){ var f=this.files[0]; if(f) $('tPrev').innerHTML='<img src="'+URL.createObjectURL(f)+'" alt="">' };
+    $('tSave').onclick=function(){
+      var row={name:$('tName').value.trim(), role_vi:$('tRoleVi').value.trim(), role_en:$('tRoleEn').value.trim(), bio_vi:$('tBioVi').value.trim(), bio_en:$('tBioEn').value.trim(),
+               sort_order:Math.round(+$('tOrder').value||0), visible:$('tVis').value==='1'};
+      if(!row.name){ toast('Nhập họ tên', true); $('tName').focus(); return }
+      var btn=this, f=$('tFile').files[0], oldPath=m.photo_path||null; btn.disabled=true; btn.textContent='Đang lưu…';
+      var up = f ? shrink(f).then(function(blob){
+        var path='m-'+Date.now()+'.'+(blob.type==='image/jpeg'?'jpg':(f.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,''));
+        return sb.storage.from('team').upload(path, blob, {contentType:blob.type||f.type, cacheControl:'31536000'}).then(function(r){ if(fail(r)) throw 0; row.photo_path=path });
+      }) : Promise.resolve();
+      up.then(function(){
+        return (isNew ? sb.from('team_members').insert(row) : sb.from('team_members').update(row).eq('id',m.id)).then(function(r){
+          if(fail(r)) throw 0;
+          if(row.photo_path && oldPath) sb.storage.from('team').remove([oldPath]);
+          toast(isNew?'Đã thêm '+row.name:'Đã lưu'); dlg.close(); team();
+        });
+      }).catch(function(){ btn.disabled=false; btn.textContent=isNew?'Thêm':'Lưu' });
+    };
+  }
+
+  // =====================================================================
   // CÀI ĐẶT CHÍNH SÁCH (chỉ chủ shop)
   // =====================================================================
   function policy(){
@@ -511,7 +607,7 @@ dialog::backdrop{background:rgba(20,17,15,.45)}
   // =====================================================================
   // NHẬT KÝ (chỉ chủ shop)
   // =====================================================================
-  var TB = {orders:'Đơn',referral_rewards:'Thưởng',referral_policies:'Chính sách',payouts:'Trừ thưởng',profiles:'Hồ sơ'};
+  var TB = {orders:'Đơn',referral_rewards:'Thưởng',referral_policies:'Chính sách',payouts:'Trừ thưởng',profiles:'Hồ sơ',team_members:'Đội ngũ'};
   var ACT = {INSERT:'Tạo',UPDATE:'Sửa',DELETE:'Xoá'};
   var SKIP = {updated_at:1,created_at:1};
   function audit(){
